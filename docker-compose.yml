@@ -1,0 +1,10 @@
+services:
+  gmail-forwarder:
+    build: .
+    container_name: gmail-forwarder-django
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs

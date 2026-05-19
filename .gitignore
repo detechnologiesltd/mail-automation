@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+data/
+logs/
+staticfiles/
+src/logs/
+src/database/
+.DS_Store
+*.pem
+package-lock.json

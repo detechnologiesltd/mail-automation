@@ -1,0 +1,36 @@
+# Render Blueprint: Background Worker (not a web service — no public URL needed)
+# Docs: https://render.com/docs/background-workers
+services:
+  - type: worker
+    name: gmail-forwarder
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py migrate --noinput && python manage.py run_forwarder
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: SOURCE_EMAIL
+        sync: false
+      - key: SOURCE_APP_PASSWORD
+        sync: false
+      - key: DEST_EMAIL
+        sync: false
+      - key: DEST_APP_PASSWORD
+        sync: false
+      - key: FORWARD_EXISTING_ON_START
+        value: "false"
+      - key: ENABLE_IDLE
+        value: "false"
+      - key: POLL_INTERVAL_SEC
+        value: "30"
+      - key: FORWARD_DELAY_SEC
+        value: "1"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DB_PATH
+        value: data/db.sqlite3
